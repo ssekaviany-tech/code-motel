@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid == "REPLACE_WITH_OWNER_UID";
+    }
+
+    match /posts/{postId} {
+      allow read: if resource.data.published == true || isOwner();
+      allow create: if isOwner()
+        && request.resource.data.keys().hasAll(["title", "body", "published", "createdAt"])
+        && request.resource.data.keys().hasOnly(["title", "body", "published", "createdAt"])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 2000
+        && request.resource.data.published == true
+        && request.resource.data.createdAt == request.time;
+      allow delete: if isOwner();
+    }
+  }
+}

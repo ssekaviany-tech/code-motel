@@ -395,6 +395,45 @@ a {
     padding: 90px 0 100px;
 }
 
+.posts-section {
+    padding-bottom: 90px;
+    padding-top: 90px;
+}
+
+.posts-list {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.post-card {
+    background: var(--white);
+    border: 1px solid #e6e3d9;
+    padding: 25px;
+}
+
+.post-card time {
+    color: #9a805d;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.post-card h3 {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 500;
+    margin: 11px 0;
+}
+
+.post-card p,
+.posts-message {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
 .section-heading {
     align-items: end;
     display: flex;
@@ -698,6 +737,75 @@ a {
 
 .site-footer small {
     letter-spacing: .3px;
+}
+
+.owner-login-trigger,
+.owner-signout,
+.owner-dialog-close {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: 10px var(--sans);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.owner-login-trigger {
+    color: rgba(255, 255, 255, .72);
+}
+
+.owner-dialog {
+    background: var(--paper);
+    border: 1px solid #d5d0c4;
+    color: var(--ink);
+    margin: auto;
+    max-height: min(90vh, 760px);
+    max-width: 460px;
+    overflow: auto;
+    padding: 30px;
+    width: calc(100% - 32px);
+}
+
+.owner-dialog::backdrop {
+    background: rgba(10, 28, 27, .7);
+}
+
+.owner-dialog-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 13px;
+}
+
+.owner-dialog-header h2 {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.owner-dialog-close {
+    font-size: 25px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.owner-status,
+.owner-account {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.owner-tools[hidden],
+.owner-signout[hidden] {
+    display: none;
+}
+
+.owner-signout {
+    color: var(--ink);
+    margin-top: 18px;
 }
 
 :focus-visible {
