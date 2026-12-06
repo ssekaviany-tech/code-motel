@@ -9,13 +9,20 @@ import {
 import {
     addDoc,
     collection,
+    doc,
     getDocs,
     getFirestore,
     orderBy,
     query,
     serverTimestamp,
+    setDoc,
     where
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {
+    getStorage,
+    ref,
+    uploadBytes
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const postsList = document.getElementById("postsList");
@@ -30,6 +37,7 @@ const memberSignedInEmail = document.getElementById("memberSignedInEmail");
 const memberSignOut = document.getElementById("memberSignOut");
 const showSignupTrigger = document.getElementById("showSignupTrigger");
 const showLoginTrigger = document.getElementById("showLoginTrigger");
+const memberSignupSubmit = document.getElementById("memberSignupSubmit");
 const bookingForm = document.getElementById("bookingForm");
 const bookingStatus = document.getElementById("bookingStatus");
 
@@ -106,12 +114,14 @@ showSignupTrigger.addEventListener("click", () => {
     authFormMode = "signup";
     memberLoginForm.hidden = true;
     memberSignupForm.hidden = false;
+    showMemberStatus("Create a member account with an email and password.");
 });
 
 showLoginTrigger.addEventListener("click", () => {
     authFormMode = "login";
     memberSignupForm.hidden = true;
     memberLoginForm.hidden = false;
+    showMemberStatus("Sign in to your member account.");
 });
 
 if (!firebaseConfigured) {
@@ -133,6 +143,7 @@ if (!firebaseConfigured) {
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const storage = getStorage(app);
 
     loadPosts(db);
 
@@ -169,19 +180,89 @@ if (!firebaseConfigured) {
     memberSignupForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         const formData = new FormData(memberSignupForm);
+        const email = String(formData.get("email") || "").trim();
+        const password = String(formData.get("password") || "");
+        const passwordConfirm = String(formData.get("passwordConfirm") || "");
+        const member = {
+            name: String(formData.get("name") || "").trim(),
+            dateOfBirth: String(formData.get("dateOfBirth") || ""),
+            gender: String(formData.get("gender") || ""),
+            experience: String(formData.get("experience") || "").trim(),
+            nin: String(formData.get("nin") || "").trim(),
+            contact: String(formData.get("contact") || "").trim()
+        };
+        const passport = formData.get("passport");
+
+        if (!email) {
+            showMemberStatus("Enter a valid email address.");
+            memberSignupForm.elements.email.focus();
+            return;
+        }
+
+        if (Object.values(member).some((value) => !value) || formData.get("consent") !== "on") {
+            showMemberStatus("Complete every member detail and agree to the data notice.");
+            return;
+        }
+
+        if (!(passport instanceof File) || passport.size === 0) {
+            showMemberStatus("Choose a passport photo to continue.");
+            return;
+        }
+
+        const allowedImageTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (!allowedImageTypes.includes(passport.type) || passport.size > 5 * 1024 * 1024) {
+            showMemberStatus("Use a JPG, PNG or WebP passport photo no larger than 5 MB.");
+            return;
+        }
+
+        if (password !== passwordConfirm) {
+            memberSignupForm.elements.passwordConfirm.setCustomValidity("Passwords do not match.");
+            memberSignupForm.elements.passwordConfirm.reportValidity();
+            memberSignupForm.elements.passwordConfirm.addEventListener("input", (inputEvent) => {
+                inputEvent.currentTarget.setCustomValidity("");
+            }, { once: true });
+            return;
+        }
+
+        memberSignupSubmit.disabled = true;
+        memberSignupSubmit.textContent = "Creating account…";
+        showMemberStatus("Creating your member account…");
+        let accountCreated = false;
 
         try {
-            await createUserWithEmailAndPassword(auth, formData.get("email"), formData.get("password"));
+            const credential = await createUserWithEmailAndPassword(auth, email, password);
+            accountCreated = true;
+            const passportReference = ref(storage, `passportPhotos/${credential.user.uid}/passport`);
+            await uploadBytes(passportReference, passport, { contentType: passport.type });
+            await setDoc(doc(db, "members", credential.user.uid), {
+                ...member,
+                email,
+                passportPath: passportReference.fullPath,
+                consent: true,
+                consentAt: serverTimestamp(),
+                createdAt: serverTimestamp()
+            });
             window.location.assign("member.html");
         } catch (error) {
             console.error("Member account creation failed.", error);
-            if (error.code === "auth/email-already-in-use") {
+            if (accountCreated) {
+                showMemberStatus("Your account was created, but the profile could not be saved. Sign in and complete your member details.");
+            } else if (error.code === "auth/email-already-in-use") {
                 showMemberStatus("That email already has an account. Sign in instead.");
             } else if (error.code === "auth/weak-password") {
                 showMemberStatus("Choose a password with at least six characters.");
+            } else if (error.code === "auth/invalid-email") {
+                showMemberStatus("Enter a valid email address.");
+            } else if (error.code === "auth/operation-not-allowed") {
+                showMemberStatus("Email/password accounts are not enabled. Complete the Firebase Authentication setup.");
+            } else if (error.code === "auth/network-request-failed") {
+                showMemberStatus("Account creation could not reach Firebase. Check your connection and try again.");
             } else {
                 showMemberStatus("Account creation failed. Check the email, password and Firebase Authentication setup.");
             }
+        } finally {
+            memberSignupSubmit.disabled = false;
+            memberSignupSubmit.innerHTML = 'Create account <span aria-hidden="true">→</span>';
         }
     });
 

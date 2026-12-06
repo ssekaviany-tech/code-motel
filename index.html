@@ -242,14 +242,51 @@
         </form>
         <form class="member-auth-form" id="memberSignupForm" hidden>
             <div class="form-row">
+                <label for="memberSignupName">Full name</label>
+                <input id="memberSignupName" name="name" type="text" maxlength="100" autocomplete="name" required>
+            </div>
+            <div class="form-row">
                 <label for="memberSignupEmail">Email address</label>
                 <input id="memberSignupEmail" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-row">
+                <label for="memberSignupDateOfBirth">Date of birth</label>
+                <input id="memberSignupDateOfBirth" name="dateOfBirth" type="date" autocomplete="bday" required>
+            </div>
+            <fieldset class="gender-options">
+                <legend>Gender</legend>
+                <label><input name="gender" type="radio" value="Male" required> Male</label>
+                <label><input name="gender" type="radio" value="Female"> Female</label>
+            </fieldset>
+            <div class="form-row">
+                <label for="memberSignupPassport">Passport photo <span>(JPG, PNG or WebP; max 5 MB)</span></label>
+                <input id="memberSignupPassport" name="passport" type="file" accept="image/jpeg,image/png,image/webp" required>
+            </div>
+            <div class="form-row">
+                <label for="memberSignupExperience">Education, motel experience or computer skills</label>
+                <textarea id="memberSignupExperience" name="experience" rows="3" maxlength="2000" required></textarea>
+            </div>
+            <div class="form-row">
+                <label for="memberSignupNin">National Identification Number (NIN)</label>
+                <input id="memberSignupNin" name="nin" type="text" maxlength="50" autocomplete="off" required>
+            </div>
+            <div class="form-row">
+                <label for="memberSignupContact">Contact number</label>
+                <input id="memberSignupContact" name="contact" type="tel" maxlength="50" autocomplete="tel" required>
             </div>
             <div class="form-row">
                 <label for="memberSignupPassword">Password</label>
                 <input id="memberSignupPassword" name="password" type="password" minlength="6" autocomplete="new-password" required>
             </div>
-            <button class="button button-dark" type="submit">Create account <span aria-hidden="true">→</span></button>
+            <div class="form-row">
+                <label for="memberSignupPasswordConfirm">Confirm password</label>
+                <input id="memberSignupPasswordConfirm" name="passwordConfirm" type="password" minlength="6" autocomplete="new-password" required>
+            </div>
+            <label class="member-consent">
+                <input name="consent" type="checkbox" required>
+                <span>I agree to the motel storing these details and my passport photo for its records.</span>
+            </label>
+            <button class="button button-dark" id="memberSignupSubmit" type="submit">Create account <span aria-hidden="true">→</span></button>
             <button class="member-auth-switch" id="showLoginTrigger" type="button">Already a member? Sign in</button>
         </form>
         <div class="member-signed-in" id="memberSignedIn" hidden>
