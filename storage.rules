@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid == "REPLACE_WITH_OWNER_UID";
+    }
+
+    match /passportPhotos/{memberUid}/passport {
+      allow read: if isOwner()
+        || (request.auth != null && request.auth.uid == memberUid);
+      allow create, update: if request.auth != null
+        && request.auth.uid == memberUid
+        && request.resource.size <= 5242880
+        && request.resource.contentType.matches('^image/(jpeg|png|webp)$');
+    }
+  }
+}

@@ -739,9 +739,9 @@ a {
     letter-spacing: .3px;
 }
 
-.owner-login-trigger,
-.owner-signout,
-.owner-dialog-close {
+.member-login-trigger,
+.member-signout,
+.member-dialog-close {
     background: transparent;
     border: 0;
     color: inherit;
@@ -751,11 +751,11 @@ a {
     text-underline-offset: 3px;
 }
 
-.owner-login-trigger {
+.member-login-trigger {
     color: rgba(255, 255, 255, .72);
 }
 
-.owner-dialog {
+.member-dialog {
     background: var(--paper);
     border: 1px solid #d5d0c4;
     color: var(--ink);
@@ -767,45 +767,159 @@ a {
     width: calc(100% - 32px);
 }
 
-.owner-dialog::backdrop {
+.member-dialog::backdrop {
     background: rgba(10, 28, 27, .7);
 }
 
-.owner-dialog-header {
+.member-dialog-header {
     align-items: center;
     display: flex;
     justify-content: space-between;
     margin-bottom: 13px;
 }
 
-.owner-dialog-header h2 {
+.member-dialog-header h2 {
     font-family: var(--serif);
     font-size: 25px;
     font-weight: 500;
 }
 
-.owner-dialog-close {
+.member-dialog-close {
     font-size: 25px;
     line-height: 1;
     text-decoration: none;
 }
 
-.owner-status,
-.owner-account {
+.member-status,
+.member-account {
     color: var(--muted);
     font-size: 11px;
     line-height: 1.7;
     margin-bottom: 18px;
 }
 
-.owner-tools[hidden],
-.owner-signout[hidden] {
+.member-auth-form[hidden],
+.member-tools[hidden],
+.member-signout[hidden],
+.owner-bookings[hidden] {
     display: none;
 }
 
-.owner-signout {
+.member-signout {
     color: var(--ink);
     margin-top: 18px;
+}
+
+.member-auth-switch {
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    cursor: pointer;
+    display: block;
+    font: 10px var(--sans);
+    margin-top: 15px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.member-consent {
+    align-items: flex-start;
+    color: var(--muted);
+    display: flex;
+    font-size: 10px;
+    gap: 9px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.member-consent input {
+    flex: 0 0 auto;
+    margin-top: 2px;
+}
+
+.gender-options {
+    border: 0;
+    display: flex;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+}
+
+.gender-options legend {
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.gender-options label {
+    align-items: center;
+    display: inline-flex;
+    font-size: 10px;
+    gap: 6px;
+}
+
+.gender-options input[type="radio"] {
+    accent-color: var(--accent);
+    background: transparent;
+    border: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    width: auto;
+}
+
+.member-profile-section {
+    margin-bottom: 24px;
+}
+
+.member-profile-section > h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.member-profile,
+.member-records {
+    display: grid;
+    gap: 10px;
+}
+
+.member-record {
+    background: var(--white);
+    border: 1px solid #e6e3d9;
+    padding: 14px;
+}
+
+.member-record h4 {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.member-record p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.member-photo-button {
+    background: var(--deep);
+    border: 0;
+    color: var(--white);
+    cursor: pointer;
+    font: 10px var(--sans);
+    margin-top: 12px;
+    padding: 10px 12px;
+}
+
+.member-passport-preview {
+    display: block;
+    margin-top: 12px;
+    max-height: 280px;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 .owner-bookings {
