@@ -21,5 +21,30 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow delete: if isOwner();
     }
+
+    match /bookings/{bookingId} {
+      allow read, delete: if isOwner();
+      allow create: if request.resource.data.keys().hasAll([
+          "name", "email", "arrival", "departure", "guests", "message", "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "name", "email", "arrival", "departure", "guests", "message", "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 0
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.arrival is string
+        && request.resource.data.arrival.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.departure is string
+        && request.resource.data.departure.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.departure > request.resource.data.arrival
+        && request.resource.data.guests in ["1", "2", "3", "4", "5+"]
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.createdAt == request.time;
+    }
   }
 }

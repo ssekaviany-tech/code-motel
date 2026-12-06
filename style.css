@@ -808,6 +808,43 @@ a {
     margin-top: 18px;
 }
 
+.owner-bookings {
+    margin-bottom: 24px;
+}
+
+.owner-bookings h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.booking-list {
+    display: grid;
+    gap: 10px;
+}
+
+.booking-card {
+    background: var(--white);
+    border: 1px solid #e6e3d9;
+    padding: 14px;
+}
+
+.booking-card h3 {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.booking-card p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;

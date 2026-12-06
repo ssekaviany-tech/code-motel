@@ -27,6 +27,9 @@ const ownerTools = document.getElementById("ownerTools");
 const ownerAccount = document.getElementById("ownerAccount");
 const ownerSignOut = document.getElementById("ownerSignOut");
 const postForm = document.getElementById("postForm");
+const bookingForm = document.getElementById("bookingForm");
+const bookingStatus = document.getElementById("bookingStatus");
+const bookingList = document.getElementById("bookingList");
 
 const firebaseConfigured = Object.values(firebaseConfig).every((value) =>
     value && !value.startsWith("YOUR_")
@@ -89,6 +92,55 @@ async function loadPosts(db) {
     }
 }
 
+function showBookingMessage(message) {
+    bookingList.replaceChildren();
+    const paragraph = document.createElement("p");
+    paragraph.className = "posts-message";
+    paragraph.textContent = message;
+    bookingList.append(paragraph);
+}
+
+function addBookingCard(booking) {
+    const article = document.createElement("article");
+    article.className = "booking-card";
+
+    const name = document.createElement("h3");
+    name.textContent = booking.name;
+
+    const email = document.createElement("p");
+    email.textContent = `Email: ${booking.email}`;
+
+    const stay = document.createElement("p");
+    stay.textContent = `Stay: ${booking.arrival} to ${booking.departure}`;
+
+    const guests = document.createElement("p");
+    guests.textContent = `Guests: ${booking.guests}`;
+
+    const message = document.createElement("p");
+    message.textContent = `Message: ${booking.message || "None"}`;
+
+    article.append(name, email, stay, guests, message);
+    bookingList.append(article);
+}
+
+async function loadBookings(db) {
+    try {
+        const bookingsQuery = query(collection(db, "bookings"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(bookingsQuery);
+        bookingList.replaceChildren();
+
+        if (snapshot.empty) {
+            showBookingMessage("No booking enquiries have been received yet.");
+            return;
+        }
+
+        snapshot.forEach((bookingDocument) => addBookingCard(bookingDocument.data()));
+    } catch (error) {
+        console.error("Could not load booking enquiries.", error);
+        showBookingMessage("Booking enquiries could not be loaded. Check the Firestore rules.");
+    }
+}
+
 if (ownerLoginTrigger && ownerDialog) {
     ownerLoginTrigger.addEventListener("click", () => ownerDialog.showModal());
 }
@@ -100,6 +152,10 @@ if (ownerDialogClose && ownerDialog) {
 if (!firebaseConfigured) {
     showPostMessage("Updates will appear here after the owner completes the Firebase setup.");
     showOwnerStatus("Complete the Firebase setup in README.md before signing in.");
+    bookingForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        bookingStatus.textContent = "Booking enquiries are not available yet. Complete the Firebase setup before submitting.";
+    });
 } else {
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -116,6 +172,7 @@ if (!firebaseConfigured) {
         if (isOwner) {
             ownerAccount.textContent = `Signed in as ${user.email || "owner"}.`;
             showOwnerStatus("You can publish an update for all website visitors.");
+            loadBookings(db);
         } else if (user) {
             showOwnerStatus("This account is not authorized to manage posts. Sign out and use the owner account.");
         } else {
@@ -177,6 +234,42 @@ if (!firebaseConfigured) {
             showOwnerStatus("The update could not be published. Check the Firestore rules and try again.");
         } finally {
             publishButton.disabled = false;
+        }
+    });
+
+    bookingForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(bookingForm);
+        const values = {
+            name: String(formData.get("name") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            arrival: String(formData.get("arrival") || ""),
+            departure: String(formData.get("departure") || ""),
+            guests: String(formData.get("guests") || ""),
+            message: String(formData.get("message") || "").trim()
+        };
+
+        if (!values.name) {
+            bookingStatus.textContent = "Please enter your name.";
+            return;
+        }
+
+        const submitButton = bookingForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        bookingStatus.textContent = "Sending your enquiry…";
+
+        try {
+            await addDoc(collection(db, "bookings"), {
+                ...values,
+                createdAt: serverTimestamp()
+            });
+            bookingForm.reset();
+            bookingStatus.textContent = "Your enquiry has been received. We’ll be in touch soon.";
+        } catch (error) {
+            console.error("Could not save the booking enquiry.", error);
+            bookingStatus.textContent = "Your enquiry could not be saved. Please try again later or contact the motel directly.";
+        } finally {
+            submitButton.disabled = false;
         }
     });
 }

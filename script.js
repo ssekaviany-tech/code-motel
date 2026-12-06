@@ -1,6 +1,3 @@
-// Set this to the email address that should receive booking enquiries.
-const HOTEL_EMAIL = "YOUR_EMAIL@example.com";
-
 const menuToggle = document.getElementById("menuToggle");
 const siteNav = document.getElementById("siteNav");
 
@@ -29,7 +26,6 @@ if (currentYear) {
 const bookingForm = document.getElementById("bookingForm");
 const arrivalDate = document.getElementById("arrivalDate");
 const departureDate = document.getElementById("departureDate");
-const bookingStatus = document.getElementById("bookingStatus");
 
 function toDateInputValue(date) {
     const year = date.getFullYear();
@@ -56,33 +52,12 @@ if (arrivalDate && departureDate) {
     updateDepartureMinimum();
 }
 
-if (bookingForm && bookingStatus && arrivalDate && departureDate) {
+if (bookingForm && arrivalDate && departureDate) {
     bookingForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-
         if (departureDate.value && arrivalDate.value && departureDate.value <= arrivalDate.value) {
+            event.preventDefault();
             departureDate.setCustomValidity("Check-out must be after check-in.");
             departureDate.reportValidity();
-            return;
         }
-
-        if (HOTEL_EMAIL === "YOUR_EMAIL@example.com") {
-            bookingStatus.textContent = "Booking enquiries are not configured yet. Add the motel's email address in script.js to receive requests.";
-            return;
-        }
-
-        const formData = new FormData(bookingForm);
-        const subject = encodeURIComponent("Code Motel booking enquiry");
-        const body = encodeURIComponent([
-            `Name: ${formData.get("name")}`,
-            `Email: ${formData.get("email")}`,
-            `Check-in: ${formData.get("arrival")}`,
-            `Check-out: ${formData.get("departure")}`,
-            `Guests: ${formData.get("guests")}`,
-            `Message: ${formData.get("message") || "None"}`
-        ].join("\n"));
-
-        bookingStatus.textContent = "Your email app should open with your enquiry. Please send the email to complete your request.";
-        window.location.href = `mailto:${HOTEL_EMAIL}?subject=${subject}&body=${body}`;
     });
 }
