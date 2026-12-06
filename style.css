@@ -799,7 +799,9 @@ a {
 }
 
 .member-auth-form[hidden],
-.member-tools[hidden],
+.member-signed-in[hidden],
+.member-details-form[hidden],
+.member-dashboard-content[hidden],
 .member-signout[hidden],
 .owner-bookings[hidden] {
     display: none;
@@ -896,6 +898,13 @@ a {
     margin-bottom: 8px;
 }
 
+.member-report-summary {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
 .member-record p {
     color: var(--muted);
     font-size: 10px;
@@ -920,6 +929,85 @@ a {
     max-height: 280px;
     max-width: 100%;
     object-fit: contain;
+}
+
+.member-page-header {
+    border-bottom: 1px solid #e6e3d9;
+}
+
+.member-back-link,
+.member-public-updates {
+    font-size: 10px;
+    text-underline-offset: 3px;
+}
+
+.member-dashboard {
+    margin: 0 auto;
+    max-width: 900px;
+    padding: 64px 8% 96px;
+}
+
+.member-dashboard > h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 500;
+    margin: 18px 0;
+}
+
+.member-dashboard > h1 em {
+    color: var(--accent);
+    font-weight: 400;
+}
+
+.member-page-intro,
+.member-page-status,
+.member-dashboard-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    max-width: 620px;
+}
+
+.member-page-status {
+    margin: 18px 0 24px;
+}
+
+.member-details-form {
+    margin-top: 26px;
+    max-width: 620px;
+}
+
+.member-dashboard-content {
+    margin-top: 34px;
+}
+
+.member-dashboard-heading {
+    margin-bottom: 30px;
+}
+
+.member-dashboard-heading h2 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.member-dashboard-content #postForm {
+    border-top: 1px solid #e6e3d9;
+    margin-top: 32px;
+    padding-top: 26px;
+}
+
+.member-dashboard-content #postForm h3 {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.member-public-updates {
+    display: inline-block;
+    margin-top: 18px;
 }
 
 .owner-bookings {

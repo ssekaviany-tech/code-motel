@@ -230,90 +230,31 @@
         <p class="member-status" id="memberStatus" aria-live="polite">Sign in or create an account to publish updates.</p>
         <form class="member-auth-form" id="memberLoginForm">
             <div class="form-row">
-                <label for="memberEmail">Email address</label>
-                <input id="memberEmail" name="email" type="email" autocomplete="username" required>
+                <label for="memberLoginEmail">Email address</label>
+                <input id="memberLoginEmail" name="email" type="email" autocomplete="username" required>
             </div>
             <div class="form-row">
-                <label for="memberPassword">Password</label>
-                <input id="memberPassword" name="password" type="password" minlength="6" autocomplete="current-password" required>
+                <label for="memberLoginPassword">Password</label>
+                <input id="memberLoginPassword" name="password" type="password" minlength="6" autocomplete="current-password" required>
             </div>
             <button class="button button-dark" type="submit">Sign in <span aria-hidden="true">→</span></button>
             <button class="member-auth-switch" id="showSignupTrigger" type="button">Create a member account</button>
         </form>
         <form class="member-auth-form" id="memberSignupForm" hidden>
             <div class="form-row">
-                <label for="signupName">Full name</label>
-                <input id="signupName" name="name" type="text" maxlength="100" autocomplete="name" required>
+                <label for="memberSignupEmail">Email address</label>
+                <input id="memberSignupEmail" name="email" type="email" autocomplete="email" required>
             </div>
             <div class="form-row">
-                <label for="signupDateOfBirth">Date of birth</label>
-                <input id="signupDateOfBirth" name="dateOfBirth" type="date" autocomplete="bday" required>
+                <label for="memberSignupPassword">Password</label>
+                <input id="memberSignupPassword" name="password" type="password" minlength="6" autocomplete="new-password" required>
             </div>
-            <div class="form-row">
-                <fieldset class="gender-options">
-                    <legend>Gender</legend>
-                    <label><input name="gender" type="radio" value="Male" required> Male</label>
-                    <label><input name="gender" type="radio" value="Female"> Female</label>
-                </fieldset>
-            </div>
-            <div class="form-row">
-                <label for="signupPassport">Passport photo <span>(JPG, PNG or WebP; max 5 MB)</span></label>
-                <input id="signupPassport" name="passport" type="file" accept="image/jpeg,image/png,image/webp" required>
-            </div>
-            <div class="form-row">
-                <label for="signupExperience">Education, motel experience or computer skills</label>
-                <textarea id="signupExperience" name="experience" rows="4" maxlength="2000" required></textarea>
-            </div>
-            <div class="form-row">
-                <label for="signupNin">National Identification Number (NIN)</label>
-                <input id="signupNin" name="nin" type="text" maxlength="50" autocomplete="off" required>
-            </div>
-            <div class="form-row">
-                <label for="signupEmail">Email address</label>
-                <input id="signupEmail" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="form-row">
-                <label for="signupContact">Contact number</label>
-                <input id="signupContact" name="contact" type="tel" maxlength="50" autocomplete="tel" required>
-            </div>
-            <div class="form-row" id="memberSignupPasswordRow">
-                <label for="signupPassword">Password</label>
-                <input id="signupPassword" name="password" type="password" minlength="6" autocomplete="new-password" required>
-            </div>
-            <label class="member-consent">
-                <input name="consent" type="checkbox" required>
-                <span>I agree to the motel storing these details and my passport photo for its records. Members can view only their own profile; the motel owner can view member records.</span>
-            </label>
-            <button class="button button-dark" id="memberSignupSubmit" type="submit">Create account <span aria-hidden="true">→</span></button>
+            <button class="button button-dark" type="submit">Create account <span aria-hidden="true">→</span></button>
             <button class="member-auth-switch" id="showLoginTrigger" type="button">Already a member? Sign in</button>
         </form>
-        <div class="member-tools" id="memberTools" hidden>
-            <p class="member-account" id="memberAccount"></p>
-            <section class="member-profile-section" aria-labelledby="memberProfileTitle">
-                <h3 id="memberProfileTitle">My profile</h3>
-                <div class="member-profile" id="memberProfile"></div>
-            </section>
-            <section class="owner-bookings" id="ownerMembers" aria-labelledby="memberRecordsTitle" hidden>
-                <h3 id="memberRecordsTitle">Member records</h3>
-                <div class="member-records" id="memberRecords" aria-live="polite"></div>
-            </section>
-            <section class="owner-bookings" id="ownerBookings" aria-labelledby="bookingInboxTitle" hidden>
-                <h3 id="bookingInboxTitle">Booking enquiries</h3>
-                <div class="booking-list" id="bookingList" aria-live="polite">
-                    <p class="posts-message">Sign in to view booking enquiries.</p>
-                </div>
-            </section>
-            <form id="postForm">
-                <div class="form-row">
-                    <label for="postTitle">Post title</label>
-                    <input id="postTitle" name="title" type="text" maxlength="100" required>
-                </div>
-                <div class="form-row">
-                    <label for="postBody">Post</label>
-                    <textarea id="postBody" name="body" rows="5" maxlength="2000" required></textarea>
-                </div>
-                <button class="button button-dark" type="submit">Publish update <span aria-hidden="true">→</span></button>
-            </form>
+        <div class="member-signed-in" id="memberSignedIn" hidden>
+            <p class="member-account" id="memberSignedInEmail"></p>
+            <a class="button button-dark" href="member.html">Continue to member details <span aria-hidden="true">→</span></a>
         </div>
         <button class="member-signout" id="memberSignOut" type="button" hidden>Sign out</button>
     </dialog>

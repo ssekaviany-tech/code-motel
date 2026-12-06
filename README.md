@@ -26,7 +26,7 @@ The site is published from the `main` branch at the repository root. Commits to 
 
 ## Member accounts and updates
 
-The Updates section displays published posts. The Member sign in link opens a Firebase Authentication form where visitors can create an account or sign in. Creating an account requires a name, date of birth, gender, passport photo, education/work/computer-skills experience, NIN, email, contact number and consent to store these details. Any member with a completed profile can publish updates; published posts are visible to all visitors. Members can view their own profile, while the configured motel owner can view all member records and booking enquiries.
+The Updates section displays published posts. The Member sign in link opens a Firebase Authentication form where visitors create an account with email and password or sign in. After creating an account, members are taken to `member.html` to enter their name, date of birth, gender, passport photo, education/work/computer-skills experience, NIN and contact number. After saving these details and consent, the page displays the post form. The configured motel owner can view a protected registration report on the member dashboard, including registration times and each member's submitted details and passport photo. The report updates automatically while the owner dashboard is open. Members can view only their own profile. Published posts are visible to all visitors.
 
 To enable it:
 
@@ -36,7 +36,7 @@ To enable it:
 4. Create a Cloud Firestore database. In **Firestore Database → Rules**, paste the contents of `firestore.rules`, replace `REPLACE_WITH_OWNER_UID` with the same UID, and publish the rules.
 5. In **Storage → Get started**, create a Firebase Storage bucket. In **Storage → Rules**, paste `storage.rules`, replace `REPLACE_WITH_OWNER_UID` with the same UID, and publish the rules.
 6. In **Authentication → Settings → Authorized domains**, add the site's domain (for example, `ssekaviany-tech.github.io`) and `localhost` if testing locally.
-7. Deploy the site. Sign in as the configured owner and complete the required member profile to view member records and booking enquiries. Other users can create accounts from the Member sign in link.
+7. Deploy the site. Sign in as the configured owner and complete the member details page to view the live member registration report and booking enquiries. Other users create accounts from the Member sign in link and are redirected to the details page.
 
 The Firebase Web config is intended to be public. Firestore and Storage rules let each member read only their own profile and passport photo; only the configured owner can read all member records and booking enquiries. Member profiles and passport photos are retained in Firebase without automatic expiry. Published posts are publicly readable, but publishing requires a completed, signed-in member profile. Never put a Firebase service-account key or other private credentials in this website. Do not rely on client-side checks alone: publish both rules files with the correct owner's UID.
 

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#122a2a">
+    <meta name="description" content="Complete your Code Motel member details and publish an update.">
+    <title>Member details | Code Motel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header member-page-header">
+        <a class="logo" href="index.html" aria-label="Code Motel home">
+            <span class="logo-mark" aria-hidden="true">C</span>
+            <span>CODE <strong>MOTEL</strong></span>
+        </a>
+        <a class="member-back-link" href="index.html">Back to Code Motel</a>
+    </header>
+
+    <main class="member-dashboard">
+        <div class="section-label"><span>MEMBER AREA</span></div>
+        <h1>Member <em>details.</em></h1>
+        <p class="member-page-intro">Complete your details to unlock member posting. Your profile is private to you and the motel owner.</p>
+        <p class="member-page-status" id="memberPageStatus" aria-live="polite">Checking your member account…</p>
+
+        <form class="member-details-form" id="memberProfileForm" hidden>
+            <div class="form-row">
+                <label for="profileName">Full name</label>
+                <input id="profileName" name="name" type="text" maxlength="100" autocomplete="name" required>
+            </div>
+            <div class="form-row">
+                <label for="profileDateOfBirth">Date of birth</label>
+                <input id="profileDateOfBirth" name="dateOfBirth" type="date" autocomplete="bday" required>
+            </div>
+            <div class="form-row">
+                <fieldset class="gender-options">
+                    <legend>Gender</legend>
+                    <label><input name="gender" type="radio" value="Male" required> Male</label>
+                    <label><input name="gender" type="radio" value="Female"> Female</label>
+                </fieldset>
+            </div>
+            <div class="form-row">
+                <label for="profilePassport">Passport photo <span>(JPG, PNG or WebP; max 5 MB)</span></label>
+                <input id="profilePassport" name="passport" type="file" accept="image/jpeg,image/png,image/webp" required>
+            </div>
+            <div class="form-row">
+                <label for="profileExperience">Education, motel experience or computer skills</label>
+                <textarea id="profileExperience" name="experience" rows="4" maxlength="2000" required></textarea>
+            </div>
+            <div class="form-row">
+                <label for="profileNin">National Identification Number (NIN)</label>
+                <input id="profileNin" name="nin" type="text" maxlength="50" autocomplete="off" required>
+            </div>
+            <div class="form-row">
+                <label for="profileEmail">Email address</label>
+                <input id="profileEmail" name="email" type="email" autocomplete="email" readonly required>
+            </div>
+            <div class="form-row">
+                <label for="profileContact">Contact number</label>
+                <input id="profileContact" name="contact" type="tel" maxlength="50" autocomplete="tel" required>
+            </div>
+            <label class="member-consent">
+                <input name="consent" type="checkbox" required>
+                <span>I agree to the motel storing these details and my passport photo for its records. Members can view only their own profile; the motel owner can view member records.</span>
+            </label>
+            <button class="button button-dark" type="submit">Save details and continue <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section class="member-dashboard-content" id="memberDashboard" hidden>
+            <div class="member-dashboard-heading">
+                <h2>Your member page</h2>
+                <p id="memberWelcome"></p>
+            </div>
+            <section class="member-profile-section" aria-labelledby="memberProfileTitle">
+                <h3 id="memberProfileTitle">My profile</h3>
+                <div class="member-profile" id="memberProfile"></div>
+            </section>
+            <section class="owner-bookings" id="ownerMembers" aria-labelledby="memberRecordsTitle" hidden>
+                <h3 id="memberRecordsTitle">Member registration report</h3>
+                <p class="member-report-summary" id="memberReportSummary" aria-live="polite"></p>
+                <div class="member-records" id="memberRecords" aria-live="polite"></div>
+            </section>
+            <section class="owner-bookings" id="ownerBookings" aria-labelledby="bookingInboxTitle" hidden>
+                <h3 id="bookingInboxTitle">Booking enquiries</h3>
+                <div class="booking-list" id="bookingList" aria-live="polite"></div>
+            </section>
+            <form id="postForm">
+                <h3>Publish an update</h3>
+                <div class="form-row">
+                    <label for="postTitle">Post title</label>
+                    <input id="postTitle" name="title" type="text" maxlength="100" required>
+                </div>
+                <div class="form-row">
+                    <label for="postBody">Post</label>
+                    <textarea id="postBody" name="body" rows="5" maxlength="2000" required></textarea>
+                </div>
+                <button class="button button-dark" type="submit">Publish update <span aria-hidden="true">→</span></button>
+                <p class="form-note" id="postStatus" aria-live="polite"></p>
+            </form>
+            <a class="member-public-updates" href="index.html#posts">View updates on the website <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <button class="member-signout" id="memberSignOut" type="button" hidden>Sign out</button>
+    </main>
+    <script type="module" src="member.js"></script>
+</body>
+</html>
